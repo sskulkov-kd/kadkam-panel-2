@@ -1963,11 +1963,20 @@ function addMarjaPage(d){
     document.querySelectorAll('.kd .tabs a').forEach(function(x){ if(x.dataset.p==='marja') x.setAttribute('aria-current','page'); else x.removeAttribute('aria-current'); });
     window.scrollTo(0,0);
   }
-  a.addEventListener('click',function(e){ e.preventDefault(); location.hash='marja'; showMarja(); });
-  addEventListener('hashchange',function(){
+  // старые вкладки переключаются через history.replaceState (без hashchange) — синхронизируем по клику и по hash
+  function syncMarja(){
     var mp=document.getElementById('p-marja'); if(!mp) return;
-    if(location.hash==='#marja') showMarja(); else mp.hidden=true;
-  });
+    if(location.hash==='#marja') showMarja();
+    else {
+      mp.hidden=true;
+      var ml=document.querySelector('.kd .tabs a[data-p="marja"]'); if(ml) ml.removeAttribute('aria-current');
+    }
+  }
+  a.addEventListener('click',function(e){ e.preventDefault(); location.hash='marja'; });
+  var nav=document.querySelector('.kd .tabs');
+  if(nav) nav.addEventListener('click',function(){ setTimeout(syncMarja,0); });
+  addEventListener('hashchange', syncMarja);
+  syncMarja();
   renderMargin(d);
 }
 function inject(d){
