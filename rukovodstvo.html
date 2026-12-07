@@ -161,7 +161,7 @@ main{padding:14px 16px;max-width:1600px;margin:0 auto}
 <script>
 
 const $=id=>document.getElementById(id), A=window.kadkam;
-const PANEL_URL='https://sskulkov-kd.github.io/kadkam-panel-2/upr.html';
+const PANEL_URL='https://sskulkov-kd.github.io/kadkam-panel-2/rukovodstvo.html';
 const MONTHS=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
 const MSH=['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -436,7 +436,7 @@ function unshippedTable(d){
 
 
 /* ================= данные программы (upr-data.enc) ================= */
-let CODE=null, DATA=null, STARTED=false;
+let CODE=null, DATA=null, RENDERED=false;
 const b64u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function decryptBundle(code, enc){
   const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(String(code)),'PBKDF2',false,['deriveKey']);
@@ -476,7 +476,8 @@ async function showTab(t){
     $('oldWrap').hidden=false; $('main').hidden=true; return;
   }
   document.querySelectorAll('.uswitch .st[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
-  if(!DATA){ const ok=await unlock(); if(!ok) return; renderAll(); }
+  if(!DATA){ const ok=await unlock(); if(!ok) return; }
+  if(!RENDERED){ renderAll(); RENDERED=true; }
   $('oldWrap').hidden=true; $('main').hidden=false;
   subview(t);
 }
@@ -485,8 +486,8 @@ document.addEventListener('click', e=>{ if(e.target.id==='lnkFolder') e.preventD
 $('btnRefresh').onclick=async()=>{
   $('btnRefresh').disabled=true;
   try{
-    if(!DATA){ const ok=await unlock(); if(ok) renderAll(); }
-    else { DATA=await decryptBundle(CODE, await fetchEnc()); renderAll(); }
+    if(!DATA){ const ok=await unlock(); if(ok){ renderAll(); RENDERED=true; } }
+    else { DATA=await decryptBundle(CODE, await fetchEnc()); renderAll(); RENDERED=true; }
   }catch(e){ $('upd').textContent='ошибка: '+e.message; }
   $('btnRefresh').disabled=false;
 };
