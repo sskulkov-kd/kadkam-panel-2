@@ -1958,12 +1958,15 @@ function addMarjaPage(d){
   var a=document.createElement('a'); a.href='#marja'; a.dataset.p='marja'; a.textContent='Маржа';
   var ovLink=tabs.querySelector('a[data-p="overview"]');
   if(ovLink) ovLink.after(a); else tabs.appendChild(a);
-  a.addEventListener('click',function(e){ e.preventDefault(); location.hash='marja'; window.scrollTo(0,0); });
+  function showMarja(){
+    document.querySelectorAll('.kd .page').forEach(function(p){ p.hidden = p.id!=='p-marja'; });
+    document.querySelectorAll('.kd .tabs a').forEach(function(x){ if(x.dataset.p==='marja') x.setAttribute('aria-current','page'); else x.removeAttribute('aria-current'); });
+    window.scrollTo(0,0);
+  }
+  a.addEventListener('click',function(e){ e.preventDefault(); location.hash='marja'; showMarja(); });
   addEventListener('hashchange',function(){
     var mp=document.getElementById('p-marja'); if(!mp) return;
-    var ml=document.querySelector('.kd .tabs a[data-p="marja"]');
-    if(location.hash==='#marja'){ mp.hidden=false; if(ml) ml.setAttribute('aria-current','page'); }
-    else { mp.hidden=true; if(ml) ml.removeAttribute('aria-current'); }
+    if(location.hash==='#marja') showMarja(); else mp.hidden=true;
   });
   renderMargin(d);
 }
