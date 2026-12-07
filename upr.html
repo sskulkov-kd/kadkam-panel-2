@@ -148,7 +148,7 @@ main{padding:14px 16px;max-width:1600px;margin:0 auto}
 <script>
 
 const $=id=>document.getElementById(id), A=window.kadkam;
-const PANEL_URL='https://sskulkov-kd.github.io/kadkam-panel-2/upr.html';
+const PANEL_URL='https://sskulkov-kd.github.io/kadkam-panel-2/rukovodstvo.html';
 const MONTHS=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
 const MSH=['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -431,7 +431,7 @@ async function decryptBundle(code, enc){
   const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64u8(enc.i)},key,b64u8(enc.c));
   return JSON.parse(new TextDecoder().decode(pt));
 }
-async function fetchEnc(){ const r=await fetch('upr-data.enc?_='+Date.now(),{cache:'no-store'}); if(!r.ok) throw new Error('нет файла данных (HTTP '+r.status+')'); return r.json(); }
+async function fetchEnc(){ const r=await fetch('uprprog-data.enc?_='+Date.now(),{cache:'no-store'}); if(!r.ok) throw new Error('нет файла данных (HTTP '+r.status+')'); return r.json(); }
 const lsGet=(k,d)=>{ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } };
 const lsSet=(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} };
 async function tryCode(c){ try{ return await decryptBundle(c, await fetchEnc()); }catch(e){ return null; } }
