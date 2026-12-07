@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="../kadkam-panel/kadkam-icon.png"><link rel="apple-touch-icon" href="../kadkam-panel/kadkam-icon.png">
+<title>Полная панель руководства</title>
+<style>
+
+/* ——— верхняя строка: как на остальных вкладках программы ——— */
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Segoe UI",Roboto,sans-serif;font-size:13.5px;color:#202124;background:#f8f9fa}
+.top{display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid #e1e3e6;background:#fff;position:sticky;top:0;z-index:40}
+.logo{width:30px;height:30px;border-radius:6px;background:#2d2c2c;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:16px}
+.logo b{color:#e0561a}
+h1{font-size:18px;font-weight:400;margin:0}
+.nav{display:flex;gap:4px;margin-left:14px;flex-wrap:wrap}
+.nav a{padding:6px 12px;border-radius:16px;color:#5f6368;text-decoration:none;font-size:13.5px;white-space:nowrap}
+.nav a:hover{background:#f1f3f4}
+.nav a.on{background:#e8f0fe;color:#0b57d0;font-weight:600}
+.st{color:#5f6368;font-size:12px;margin-left:6px;white-space:nowrap}
+.sp{flex:1}
+.btn{border:1px solid #dadce0;background:#fff;color:#202124;border-radius:18px;padding:7px 16px;font:inherit;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#f1f3f4}
+.btn.pri{background:#0b57d0;border-color:#0b57d0;color:#fff;font-weight:600}
+.btn:disabled{opacity:.55;cursor:default}
+
+/* ——— сам раздел: тёмный, как панель руководства ——— */
+.dark{--bg:#1b1a1a;--card:#232121;--card2:#2a2828;--line:#3d3a3a;--fg:#fff;--muted:#bbbaba;--dim:#8f8b8b;--accent:#bef127;--orange:#c4683e;--good:#7dc95e;--bad:#e5645a;
+  background:var(--bg);color:var(--fg);min-height:calc(100vh - 47px);padding-bottom:40px}
+.dark a{color:var(--accent)}
+.dark .toolbar{display:flex;gap:8px;justify-content:flex-end;padding:12px 18px 0;flex-wrap:wrap}
+.dark .btn{border:1px solid var(--line);background:var(--card);color:var(--fg)}
+.dark .btn:hover{background:var(--card2)}
+.dark .btn.pri{background:var(--accent);border-color:var(--accent);color:#232121;font-weight:700}
+.tabs{display:flex;gap:6px;padding:12px 18px 0;flex-wrap:wrap}
+.tabs .t{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:7px 16px;font:inherit;cursor:pointer;font-size:13px}
+.tabs .t.on{background:var(--accent);border-color:var(--accent);color:#232121;font-weight:700}
+.subtabs{display:flex;gap:6px;margin:0 0 12px;flex-wrap:wrap}
+.subtabs .st{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:6px 14px;font:inherit;font-size:12.5px;cursor:pointer}
+.subtabs .st:hover{background:var(--card2)}
+.subtabs .st.on{background:#3a3737;border-color:#5a5555;color:#fff;font-weight:600}
+main{padding:16px 18px;max-width:1600px;margin:0 auto}
+.view{display:block}.view[hidden]{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+.card h2{margin:0 0 8px;font-size:16px}
+.card h3{margin:18px 0 8px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.note{color:var(--muted);font-size:12.5px;line-height:1.55;margin:8px 0 0}
+.note b{color:var(--fg)}
+.src{color:var(--muted);font-size:12px;line-height:1.5}
+.src b{color:var(--fg)}
+.tiles{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.tile{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 16px;min-width:210px;flex:0 1 auto}
+.tile .lab{color:var(--muted);font-size:12px;display:block}
+.tile .big{font-size:26px;font-weight:700;margin-top:4px;display:block}
+.tile .sub{color:var(--muted);font-size:12px;margin-top:2px;display:block}
+table{border-collapse:collapse;width:100%}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{background:var(--card2);font-weight:600;font-size:12.5px;color:var(--muted)}
+td.t,th.t{text-align:left}
+tr:hover td{background:#2b2828}
+.chart{display:flex;gap:6px;align-items:flex-end;height:170px;margin-top:10px}
+.chart .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.chart .bar{width:100%;background:var(--orange);border-radius:3px 3px 0 0;min-height:1px}
+.chart .m{font-size:11px;color:var(--dim)}
+.chart .v{font-size:10.5px;color:var(--muted)}
+ul.q{margin:6px 0 0;padding-left:20px;line-height:1.6}
+ul.q li{margin:4px 0}
+.bad{color:var(--bad)}.ok{color:var(--good)}
+.empty{padding:24px;color:var(--muted)}
+.scrollbox{max-height:460px;overflow:auto;margin-top:10px;border:1px solid var(--line);border-radius:10px}
+.scrollbox table{font-size:12.5px}
+.scrollbox th{position:sticky;top:0;z-index:1}
+td.wrap,th.wrap{white-space:normal;max-width:300px}
+#panelFrame{width:100%;height:calc(100vh - 150px);border:1px solid var(--line);border-radius:12px;background:#1b1a1a;display:block}
+.err{color:var(--bad);padding:16px 0}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#323232;color:#fff;padding:9px 16px;border-radius:8px;display:none;z-index:60;font-size:13px}
+
+/* ——— веб-обёртка: тёмный фон, шапка, вход по коду ——— */
+body.dark{margin:0;background:var(--bg);color:var(--fg);min-height:100vh}
+main{padding:14px 16px;max-width:1600px;margin:0 auto}
+.uhead{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:#201f1f;position:sticky;top:0;z-index:50}
+.uhead .logo{width:34px;height:34px;border-radius:8px}
+.uhead .ubrand{min-width:0}
+.uhead h1{font-size:17px;font-weight:700;margin:0;color:var(--fg);white-space:nowrap}
+.uhead .sub{font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.uact{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--dim);flex:0 0 auto}
+.uact button{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit}
+.uact button:disabled{opacity:.5}
+.uact a{color:var(--dim);text-decoration:none;border-bottom:1px dotted var(--dim)}
+.uact a:hover{color:var(--fg)}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#000;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;display:none;z-index:60}
+#lock{position:fixed;inset:0;z-index:70;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:16px}
+#lock[hidden]{display:none}
+.lockbox{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;max-width:320px;text-align:center}
+.lockbox .logo{height:64px;width:64px;border-radius:14px}
+.lockbox .lt{font-size:20px;font-weight:700}
+.lockbox .ls{font-size:14px;color:var(--muted)}
+#lockInput{width:100%;font-size:28px;letter-spacing:.5em;text-align:center;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+#lockInput:focus{outline:2px solid var(--accent);outline-offset:1px}
+#lockBtn{width:100%;font-size:16px;font-weight:700;padding:12px;border-radius:999px;border:0;background:var(--accent);color:#272727;cursor:pointer}
+.lockbox .le{min-height:18px;font-size:13px;color:var(--bad)}
+</style>
+</head>
+<body class="dark">
+<div class="uhead">
+  <img class="logo" src="../kadkam-panel/kadkam-icon.png" alt="">
+  <div class="ubrand">
+    <h1>Полная панель руководства</h1>
+    <div class="sub" id="sub">Кадкам-Проект</div>
+  </div>
+  <div class="uact">
+    <span id="upd"></span>
+    <button id="btnRefresh">⟳ Обновить</button>
+    <a href="https://sskulkov-kd.github.io/kadkam-panel/rukovodstvo.html" title="Прежняя панель: расходы, распределение, АКБ и фокус">Старая панель</a>
+  </div>
+</div>
+<div class="subtabs" style="margin:12px 16px 0">
+  <button class="st on" data-s="sum">Сводка</button>
+  <button class="st" data-s="seg">Сегментация</button>
+  <button class="st" data-s="kd">КД</button>
+  <button class="st" data-s="rn">РН</button>
+  <button class="st" data-s="mar">Маржа</button>
+  <button class="st" data-s="mop">МОП</button>
+</div>
+<main>
+  <div id="s-sum">
+    <div class="card"><h2>Сводка на сегодня</h2><div class="src" id="src">Загрузка данных…</div></div>
+    <div id="body"></div>
+  </div>
+  <div id="s-seg" hidden></div>
+  <div id="s-kd" hidden></div>
+  <div id="s-rn" hidden></div>
+  <div id="s-mar" hidden></div>
+  <div id="s-mop" hidden></div>
+</main>
+<div id="toast"></div>
+<div id="lock" hidden>
+  <form id="lockForm" class="lockbox" autocomplete="off">
+    <img class="logo" alt="" src="../kadkam-panel/kadkam-icon.png">
+    <div class="lt">Полная панель руководства</div>
+    <label for="lockInput" class="ls">Введите код доступа</label>
+    <input id="lockInput" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off">
+    <button type="submit" id="lockBtn">Войти</button>
+    <div id="lockErr" class="le"></div>
+  </form>
+</div>
+<script>
+
+const $=id=>document.getElementById(id), A=window.kadkam;
+const PANEL_URL='https://sskulkov-kd.github.io/kadkam-panel-2/upr.html';
+const MONTHS=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
+const MSH=['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mln=v=>{ v=Math.round(v||0); const a=Math.abs(v); if(a>=1e6) return (v/1e6).toLocaleString('ru-RU',{minimumFractionDigits:1,maximumFractionDigits:1})+' млн'; if(a>=1e3) return Math.round(v/1e3).toLocaleString('ru-RU')+' тыс.'; return v.toLocaleString('ru-RU'); };
+const money=v=>(Math.round(v||0)).toLocaleString('ru-RU');
+const pct=v=>(v==null?'—':(v*100).toLocaleString('ru-RU',{minimumFractionDigits:1,maximumFractionDigits:1})+'%');
+const toast=t=>{ const e=$('toast'); e.textContent=t; e.style.display='block'; clearTimeout(e._t); e._t=setTimeout(()=>e.style.display='none',3000); };
+
+function render(d){
+  const t=d.team;
+  const src=Object.entries(d.files).filter(([k,v])=>v).map(([k,v])=>`${{real:'реализации',ord:'заказы дилеров',int:'интересы',od:'просрочки',asg:'закрепления',real25:'база реализаций 2025',real24:'база реализаций 2024',ord25:'база заказов 2025',ord24:'база заказов 2024'}[k]||k} — ${v.name}`).join(' · ');
+  $('sub').textContent='данные на '+(d.day<10?'0':'')+d.day+'.'+(d.month<10?'0':'')+d.month+'.'+d.year+' · файлов 1С: '+Object.keys(d.files).filter(k=>d.files[k]).length;
+  $('src').innerHTML='Данные на <b>'+d.day+'.'+(d.month<10?'0':'')+d.month+'.'+d.year+'</b>. '+esc(src)+'. <a href="#" id="lnkFolder">открыть папку</a>';
+  const curMonth=MONTHS[d.month-1];
+  const html=`
+  <section class="tiles">
+    <div class="tile"><span class="lab">ВП с начала года (с НДС)</span><span class="big">${mln(t.gp)} ₽</span><span class="sub">отгрузки ${mln(t.s)} ₽ · маржа ${pct(t.mar)}</span></div>
+    <div class="tile"><span class="lab">ВП метизов</span><span class="big">${mln(t.gp_met)} ₽</span><span class="sub">без метизов ${mln(t.gp-t.gp_met)} ₽</span></div>
+    <div class="tile"><span class="lab">ВП за ${curMonth} (${d.day} дн.)</span><span class="big">${mln(t.gp_m)} ₽</span><span class="sub">отгрузки ${mln(t.s_m)} ₽</span></div>
+    <div class="tile"><span class="lab">Клиентов с отгрузками</span><span class="big">${d.clientsCount}</span><span class="sub">крупнейший — ${d.topClients[0]?pct(d.topClients[0].share):'—'} ВП</span></div>
+  </section>
+  ${comments(d)}
+  <h3>ВП по месяцам, млн ₽</h3>
+  ${chart(d)}
+  <h3>Клиенты по ВП ${d.year}</h3>
+  ${clientsTable(d)}
+  <h3>По МОП</h3>
+  ${mopTable(d)}
+  <h3>Закуплено у ГК, но ещё не отгружено</h3>
+  <p class="note">Всего по остаткам заказов: <b>${mln(d.unshippedTotal)} ₽</b> закупки. Подробный разбор — в окне ниже.</p>
+  ${unshippedTable(d)}
+  <p class="note">Отгрузки — реализации Кадкам-Проекта и Метмодуля с НДС, без оборудования. ВП — по каждой позиции: продажа минус закупка у ГК; где закупки в отчёте нет, ВП не считается. Агентские продажи и продажи через посредников — на отдельной странице (готовится).</p>`;
+  $('body').innerHTML='<div class="card">'+html+'</div>'+checks(d);
+  const lf=$('lnkFolder'); if(lf) lf.onclick=e=>{ e.preventDefault(); A.uprOpenFolder(); };
+}
+
+function tblClients(rows){
+  if(!rows || !rows.length) return '<div class="empty">Нет данных</div>';
+  return '<table><tr><th class="t">Клиент</th><th>Было</th><th>Стало</th><th>Δ</th></tr>'+
+    rows.map(c=>`<tr><td class="t wrap">${esc(c.name)}</td><td>${mln(c.s25)}</td><td>${mln(c.s26)}</td><td class="${c.d<0?'bad':'ok'}">${c.d>=0?'+':''}${mln(c.d)}</td></tr>`).join('')+'</table>';
+}
+
+function renderSeg(d){
+  const g=d.segmentation; if(!g) return;
+  const total=g.orgs.reduce((s,o)=>s+o.s26,0);
+  let h='<div class="card"><h2>Сегментация продаж · юрлица ГК</h2>'+
+    `<p class="note">Отгрузки по юрлицам за ${d.year} год, с НДС. Итого по всем юрлицам: <b>${mln(total)} ₽</b>. Агентские схемы и посредники показаны отдельно.</p>`+
+    `<table><tr><th class="t">Юрлицо</th><th class="t">Схема</th><th>${d.year-1}</th><th>${d.year}</th><th>Δ</th><th>Доля</th></tr>`+
+    g.orgs.map(o=>`<tr><td class="t">${esc(o.name)}</td><td class="t">${esc(o.scheme)}</td><td>${mln(o.s25)}</td><td>${mln(o.s26)}</td><td class="${o.s26-o.s25<0?'bad':'ok'}">${o.s26-o.s25>=0?'+':''}${mln(o.s26-o.s25)}</td><td>${pct(o.share)}</td></tr>`).join('')+'</table></div>';
+  h+='<div class="card"><h2>Агентские и посреднические продажи · клиенты</h2>';
+  h+=g.agents.length
+    ? '<table><tr><th class="t">Клиент</th><th class="t">Юрлицо</th><th class="t">МОП</th><th>Отгрузки</th></tr>'+
+      g.agents.map(a=>`<tr><td class="t wrap">${esc(a.cl)}</td><td class="t">${esc(a.org)}</td><td class="t">${esc(a.mg.split(' ').slice(0,2).join(' '))}</td><td>${mln(a.s)}</td></tr>`).join('')+'</table>'
+    : '<div class="empty">Нет данных</div>';
+  h+='</div>';
+  h+='<div class="card"><h2>Как посчитана ВП</h2><p class="note">Доля отгрузок КДУТ и Метмодуля по способу расчёта.</p><table><tr><th class="t">Способ</th><th>Отгрузки</th><th>Доля</th></tr>'+
+    g.why.map(w=>`<tr><td class="t">${esc(w.label)}</td><td>${mln(w.s)}</td><td>${pct(w.share)}</td></tr>`).join('')+'</table></div>';
+  $('s-seg').innerHTML=h;
+}
+
+function dirAttention(x){
+  const a=[];
+  const topG=x.groups[0];
+  if(topG && x.s26 && topG.s26/x.s26>0.5) a.push(`Зависимость от одной группы: «${topG.seg}» — ${pct(topG.s26/x.s26)} отгрузок направления.`);
+  const fall=x.groups.filter(g=>g.d<0).sort((p,q)=>p.d-q.d);
+  if(fall.length) a.push('Падают группы: '+fall.slice(0,3).map(g=>`${g.seg} (${mln(g.d)})`).join(', ')+'.');
+  const up=x.rdn[0]; if(up) a.push(`Крупнейшее падение клиента: ${esc(up.name)} (${mln(up.d)}).`);
+  if(x.s26<x.s25) a.push(`Направление в целом ниже прошлого года на ${mln(x.s26-x.s25)}.`);
+  return a.length? '<h3>На что обратить внимание</h3><ul class="q">'+a.map(t=>'<li>'+t+'</li>').join('')+'</ul>' : '';
+}
+
+function dirCard(x,d){
+  const ch=x.s26-x.s25, chp=x.s25?x.s26/x.s25-1:null;
+  let h=`<div class="card"><h2>${esc(x.title)} · ${d.year} против ${d.year-1}</h2>
+  <div class="tiles">
+    <div class="tile"><span class="lab">Отгрузки ${d.year}</span><span class="big">${mln(x.s26)} ₽</span><span class="sub">${d.year-1}: ${mln(x.s25)} · ${chp!=null?((chp>=0?'+':'')+pct(chp)):'—'}</span></div>
+    <div class="tile"><span class="lab">ВП ${d.year}</span><span class="big">${mln(x.gp26)} ₽</span><span class="sub">${d.year-1}: ${mln(x.gp25)} · маржа ${pct(x.mar)}</span></div>
+    <div class="tile"><span class="lab">Предприятий покупают</span><span class="big">${x.buy26}</span><span class="sub">${d.year-1}: ${x.buy25}</span></div>
+  </div>`;
+  h+='<h3>Группы</h3><table><tr><th class="t">Группа</th><th>'+ (d.year-1) +'</th><th>'+d.year+'</th><th>Δ</th><th>ВП</th><th>Маржа</th><th>Клиентов</th></tr>'+
+    x.groups.map(g=>`<tr><td class="t">${esc(g.seg)}</td><td>${mln(g.s25)}</td><td>${mln(g.s26)}</td><td class="${g.d<0?'bad':'ok'}">${g.d>=0?'+':''}${mln(g.d)}</td><td>${mln(g.gp26)}</td><td>${pct(g.mar)}</td><td>${g.cl}</td></tr>`).join('')+'</table>';
+  h+='<h3>По месяцам</h3><table><tr><th class="t">Месяц</th><th>'+ (d.year-1) +'</th><th>'+d.year+'</th><th>Δ</th></tr>'+
+    MSH.map((m,i)=>`<tr><td class="t">${MONTHS[i]}</td><td>${mln(x.m25[i])}</td><td>${mln(x.m26[i])}</td><td class="${x.m26[i]-x.m25[i]<0?'bad':'ok'}">${x.m26[i]-x.m25[i]>=0?'+':''}${mln(x.m26[i]-x.m25[i])}</td></tr>`).join('')+'</table>';
+  h+='<h3>Где выросли</h3>'+tblClients(x.rup)+'<h3>Где упали</h3>'+tblClients(x.rdn);
+  h+='<h3>По МОП</h3><table><tr><th class="t">МОП</th><th>'+ (d.year-1) +'</th><th>'+d.year+'</th><th>Δ</th><th>ВП</th></tr>'+
+    x.mops.map(m=>`<tr><td class="t">${esc(m.mg)}</td><td>${mln(m.s25)}</td><td>${mln(m.s26)}</td><td class="${m.d<0?'bad':'ok'}">${m.d>=0?'+':''}${mln(m.d)}</td><td>${mln(m.gp26)}</td></tr>`).join('')+'</table>';
+  h+=dirAttention(x);
+  return h+'</div>';
+}
+
+function renderDirs(d){
+  const D=d.directions; if(!D) return;
+  $('s-kd').innerHTML=dirCard(D.all,d);
+  $('s-rn').innerHTML=dirCard(D.metal,d)+dirCard(D.metiz,d);
+}
+
+function subview(v){
+  document.querySelectorAll('.subtabs .st').forEach(b=>b.classList.toggle('on',b.dataset.s===v));
+  ['sum','seg','kd','rn','mar','mop'].forEach(k=>{ const el=$('s-'+k); if(el) el.hidden=(k!==v); });
+}
+document.querySelectorAll('.subtabs .st').forEach(b=>b.onclick=()=>subview(b.dataset.s));
+
+// ——— маржа по заказам и предприятиям
+function marginTable(rows, kind){
+  if(!rows || !rows.length) return '<div class="empty">Нет данных</div>';
+  if(kind==='groups') return '<table><tr><th class="t">Группа</th><th>Продажа</th><th>Закупка</th><th>ВП</th><th>Покрытие</th><th>Маржа</th><th>Скидка ГК (эталон)</th><th>Дешевле базы</th><th>Позиций</th></tr>'+
+    rows.map(g=>`<tr><td class="t">${esc(g.seg)}</td><td>${mln(g.so)}</td><td>${mln(g.p)}</td><td>${mln(g.gp)}</td><td>${pct(g.cov)}</td><td class="${g.mar<0.35?'bad':'ok'}">${g.mar==null?'—':pct(g.mar)}</td><td>${g.thr==null?'—':pct(g.thr)}</td><td>${g.susN?g.susN+' шт · '+mln(g.susSo):'—'}</td><td>${g.n}</td></tr>`).join('')+'</table>';
+  if(kind==='clients') return '<table><tr><th class="t">Предприятие</th><th>Заказов</th><th>Продажа</th><th>ВП</th><th>Покрытие</th><th>Маржа</th></tr>'+
+    rows.map(c=>`<tr><td class="t wrap">${esc(c.name)}</td><td>${c.n}</td><td>${mln(c.so)}</td><td>${mln(c.gp)}</td><td>${pct(c.cov)}</td><td class="${c.mar<0.35?'bad':'ok'}">${pct(c.mar)}</td></tr>`).join('')+'</table>';
+  return '<table><tr><th class="t">Заказ</th><th class="t">Клиент</th><th>Дата</th><th class="t">Группа</th><th>Продажа</th><th>Закупка</th><th>Маржа</th><th>Эталон</th><th>Покрытие</th></tr>'+
+    rows.map(o=>`<tr><td class="t">${esc(o.order)}</td><td class="t wrap">${esc(o.cl)}</td><td>${o.d}</td><td class="t">${esc(o.seg)}</td><td>${mln(o.so)}</td><td>${mln(o.p)}</td><td class="${o.mar<0.35?'bad':'ok'}">${o.mar==null?'—':pct(o.mar)}</td><td>${o.thr==null?'—':pct(o.thr)}</td><td>${pct(o.cov)}</td></tr>`).join('')+'</table>';
+}
+
+let MARGF={g:'',c:'',s:'mar'};
+function renderSuspectTable(m){
+  const rows=(m.orders||[]).filter(o=>{
+    if(MARGF.g && o.seg!==MARGF.g) return false;
+    if(MARGF.c && !o.cl.toLowerCase().includes(MARGF.c.toLowerCase())) return false;
+    return true;
+  });
+  if(MARGF.s==='so+') rows.sort((a,b)=>b.so-a.so);
+  else if(MARGF.s==='so-') rows.sort((a,b)=>a.so-b.so);
+  else rows.sort((a,b)=>a.mar-b.mar);
+  const shown=rows.slice(0,300);
+  $('suspectCount').textContent=shown.length+' из '+rows.length;
+  $('suspectTable').innerHTML=marginTable(shown,'orders');
+}
+function renderMargin(d){
+  const m=d.margin; if(!m) return;
+  const groups=(m.groups||[]).map(g=>g.seg);
+  let h='<div class="card"><h2>Маржа по заказам и предприятиям · '+d.year+'</h2>'+
+    '<p class="note">Маржа = 1 − закупка у ГК / продажа. Эталон «по базе» — скидка ГК по группе (из «Наценки и потери 2027»): если маржа ниже скидки, заказ продан <b>дешевле базовой цены</b>. Заказы с покрытием закупки меньше 90% (роботы, услуги) в маржу не входят — таких '+m.noCoverage+'. Внутренних заказов (клиент — сотрудник) исключено: '+m.internalCount+' на '+mln(m.internalSo)+' ₽.</p>'+
+    '<div class="tiles">'+
+      '<div class="tile"><span class="lab">Заказов продано дешевле базы</span><span class="big">'+m.suspectCount+'</span><span class="sub">на '+mln(m.suspectSo)+' ₽</span></div>'+
+      '<div class="tile"><span class="lab">Заказов всего (2026)</span><span class="big">'+m.ordersCount+'</span><span class="sub">с закупкой: '+m.coveredCount+'</span></div>'+
+    '</div>'+
+    '<h3>По товарным группам</h3>'+marginTable(m.groups,'groups')+
+    '</div>';
+  h+='<div class="card"><h2>Заказы, проданные дешевле базы</h2>'+
+    '<div class="fbar" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;align-items:center">'+
+      '<select id="fG" style="background:#2a2828;color:#fff;border:1px solid #3d3a3a;border-radius:8px;padding:6px 10px;font:inherit">'+
+        '<option value="">Все группы</option>'+groups.map(g=>`<option value="${esc(g)}"${MARGF.g===g?' selected':''}>${esc(g)}</option>`).join('')+'</select>'+
+      '<input id="fC" placeholder="Предприятие…" value="'+esc(MARGF.c)+'" style="background:#2a2828;color:#fff;border:1px solid #3d3a3a;border-radius:8px;padding:6px 10px;font:inherit">'+
+      '<select id="fS" style="background:#2a2828;color:#fff;border:1px solid #3d3a3a;border-radius:8px;padding:6px 10px;font:inherit">'+
+        '<option value="mar"'+(MARGF.s==='mar'?' selected':'')+'>Сортировка: по марже (худшие сверху)</option>'+
+        '<option value="so+"'+(MARGF.s==='so+'?' selected':'')+'>По продаже: от большего</option>'+
+        '<option value="so-"'+(MARGF.s==='so-'?' selected':'')+'>По продаже: от меньшего</option>'+
+      '</select>'+
+      '<span class="src">показано: <b id="suspectCount"></b></span>'+
+    '</div>'+
+    '<div class="scrollbox" id="suspectTable"></div></div>';
+  $('s-mar').innerHTML=h;
+  renderSuspectTable(m);
+  $('fG').onchange=()=>{ MARGF.g=$('fG').value; renderSuspectTable(m); };
+  $('fC').oninput=()=>{ MARGF.c=$('fC').value; renderSuspectTable(m); };
+  $('fS').onchange=()=>{ MARGF.s=$('fS').value; renderSuspectTable(m); };
+}
+// ——— страницы МОП: «Совещание» (интересы, просрочки, встречи)
+let CUR_MOP='semin';
+function favTable(m){
+  if(!m.favRows.length) return '<div class="empty">Всё крупное уже в избранном</div>';
+  return '<table><tr><th class="t">Клиент</th><th class="t">Тема</th><th>Сумма</th><th class="t">Стадия</th><th>Дата</th></tr>'+
+    m.favRows.map(r=>`<tr><td class="t wrap">${esc(r.cl)}</td><td class="t wrap">${esc(r.theme)}</td><td>${mln(r.rev)}</td><td class="t">${esc(r.st)}</td><td>${r.d}</td></tr>`).join('')+'</table>';
+}
+function intTable(rows){
+  if(!rows.length) return '<div class="empty">Нет</div>';
+  return '<table><tr><th class="t">Клиент</th><th class="t">Тема</th><th>Сумма</th><th class="t">Стадия</th><th>Дата</th></tr>'+
+    rows.map(r=>`<tr><td class="t wrap">${esc(r.cl)}</td><td class="t wrap">${esc(r.theme)}</td><td>${mln(r.rev)}</td><td class="t">${esc(r.st)}</td><td>${r.d}</td></tr>`).join('')+'</table>';
+}
+function odTable(rows){
+  if(!rows.length) return '<div class="empty">Открытых просрочек нет</div>';
+  return '<table><tr><th class="t">Задача</th><th class="t">Этап</th><th class="t">Клиент</th><th>Срок</th></tr>'+
+    rows.map(o=>`<tr><td class="t wrap">${esc(o.task)}</td><td class="t">${esc(o.stage)}</td><td class="t wrap">${esc(o.cl)}</td><td>${esc(o.due)}</td></tr>`).join('')+'</table>';
+}
+function mopAttention(m){
+  const a=[];
+  if(m.newCli<5) a.push(`Новых клиентов в работе мало (${m.newCli}) — назвать 2–3 новых завода и даты визитов.`);
+  if(m.fav) a.push(`Крупных интересов не в избранном: ${m.fav} на ${mln(m.favSum)} ₽ — занести в избранное.`);
+  if(m.stale) a.push(`КП/счетов без движения больше месяца: ${m.stale} на ${mln(m.staleSum)} ₽ — получить обратную связь или закрыть.`);
+  if(m.odOpen>=20) a.push(`Просроченных задач — ${m.odOpen}: дисциплина по КП.`);
+  if(m.pay) a.push(`Интересов в «Оплате»: ${m.pay} на ${mln(m.paySum)} ₽ — сверить с ПДЗ.`);
+  if(m.nxtOver) a.push(`У ${m.nxtOver} открытых интересов дата следующей активности прошла — чистка воронки.`);
+  if(m.meetNew===0) a.push('Встреч с новыми предприятиями в этом месяце нет.');
+  return a.length? '<h3>На что обратить внимание</h3><ul class="q">'+a.map(t=>'<li>'+t+'</li>').join('')+'</ul>' : '';
+}
+function mopCard(m){
+  return `<div class="card"><h2>${esc(m.name)}</h2>
+  <div class="tiles">
+    <div class="tile"><span class="lab">Открытые интересы</span><span class="big">${m.op}</span><span class="sub">на ${mln(m.opSum)} ₽</span></div>
+    <div class="tile"><span class="lab">Новые клиенты</span><span class="big">${m.newCli}</span><span class="sub">на ${mln(m.newCliSum)} ₽</span></div>
+    <div class="tile"><span class="lab">КП/счёт &gt; 30 дней</span><span class="big">${m.stale}</span><span class="sub">на ${mln(m.staleSum)} ₽</span></div>
+    <div class="tile"><span class="lab">В «Оплате»</span><span class="big">${m.pay}</span><span class="sub">на ${mln(m.paySum)} ₽</span></div>
+    <div class="tile"><span class="lab">Просрочки</span><span class="big">${m.odOpen}</span><span class="sub">открытых задач</span></div>
+    <div class="tile"><span class="lab">Встречи: старые / новые</span><span class="big">${m.meetOld} / ${m.meetNew}</span><span class="sub">клиентов за год</span></div>
+  </div>
+  ${mopAttention(m)}
+  <h3>Не в избранном (от ${mln(m.thr)} ₽)</h3>${favTable(m)}
+  <h3>Интересы по новым клиентам</h3>${intTable(m.newRows)}
+  <h3>Самые старые просрочки</h3>${odTable(m.odOldest)}
+  </div>`;
+}
+function renderMop(d){
+  const list=d.meet||[];
+  const cur=list.find(x=>x.pid===CUR_MOP)||list[0];
+  const btns=list.map(m=>`<button class="st${m.pid===CUR_MOP?' on':''}" data-p="${m.pid}">${esc(m.sur)}</button>`).join('');
+  $('s-mop').innerHTML='<div class="subtabs" id="mopSel">'+btns+'</div><div id="mopBody"></div>';
+  $('s-mop').querySelectorAll('#mopSel .st').forEach(b=>b.onclick=()=>{ CUR_MOP=b.dataset.p; renderMop(d); });
+  $('mopBody').innerHTML = cur ? mopCard(cur) : '<div class="empty">Нет данных</div>';
+}
+
+function checks(d){
+  const un=d.unshippedAll||[];
+  const byYear={};
+  for(const u of un){ const y=(u.d||'').slice(0,4); byYear[y]=(byYear[y]||0)+1; }
+  const yearTxt=Object.entries(byYear).sort().map(([y,n])=>y+': '+n).join(' · ');
+  const unCard=`<div class="card">
+    <h2>Проверка: закуплено у ГК, но не отгружено</h2>
+    <p class="note">Позиций с остатком: <b>${d.unshippedCount||un.length}</b> · закупка <b>${mln(d.unshippedTotal)} ₽</b>${yearTxt?' · по годам заказа: '+esc(yearTxt):''}. Сортировка — от старых заказов к новым.</p>
+    <div class="scrollbox"><table>
+      <tr><th class="t">Заказ</th><th>Дата</th><th>Дней</th><th class="t">Клиент</th><th class="t">Номенклатура</th><th>Кол-во</th><th>Закупка</th><th>Продажа</th><th class="t">МОП</th></tr>
+      ${un.slice(0,400).map(u=>`<tr><td class="t">${esc(String(u.order).replace('Заказ клиента ','').replace(/\s\d+:\d+:\d+$/,''))}</td><td>${u.d}</td><td class="${u.days>365?'bad':''}">${u.days||''}</td><td class="t wrap">${esc(u.name)}</td><td class="t wrap">${esc(u.nom)}</td><td>${u.q.toLocaleString('ru-RU')}</td><td>${money(u.purch)}</td><td>${money(u.sale)}</td><td class="t">${esc(u.mg.split(' ').slice(0,2).join(' '))}</td></tr>`).join('')}
+    </table></div>
+    ${un.length>400?`<p class="note">Показаны первые 400 строк из ${un.length}.</p>`:''}
+  </div>`;
+  const neg=d.negatives||[];
+  const negCard=`<div class="card">
+    <h2>Проверка: возвраты и минусовая ВП</h2>
+    <p class="note">Строк: <b>${d.negativesCount||neg.length}</b> · суммарная ВП по ним <b class="${d.negativesSum<0?'bad':'ok'}">${money(d.negativesSum)} ₽</b>. Это возвраты, корректировки или продажи ниже закупки — каждая строка с документом и причиной.</p>
+    <div class="scrollbox"><table>
+      <tr><th class="t">МОП</th><th class="t">Клиент</th><th class="t">Документ</th><th>Дата</th><th>Отгрузка</th><th>Закупка</th><th>ВП</th><th class="t">Причина</th></tr>
+      ${neg.slice(0,400).map(x=>`<tr><td class="t">${esc(x.mg.split(' ').slice(0,2).join(' '))}</td><td class="t wrap">${esc(x.cl)}</td><td class="t">${esc(x.doc)}</td><td>${x.d}</td><td>${money(x.s)}</td><td>${money(x.p)}</td><td class="${x.gp<0?'bad':'ok'}">${money(x.gp)}</td><td class="t wrap">${esc(x.why)}</td></tr>`).join('')}
+    </table></div>
+    ${neg.length>400?`<p class="note">Показаны первые 400 строк из ${neg.length}.</p>`:''}
+  </div>`;
+  return unCard+negCard;
+}
+
+function comments(d){
+  const t=d.team, list=[];
+  list.push(`С начала года отгружено на ${mln(t.s)} ₽ с НДС, валовая прибыль ${mln(t.gp)} ₽ (маржа ${pct(t.mar)}).`);
+  const top=d.topClients[0];
+  if(top&&top.share>0.35) list.push(`Зависимость от одного клиента: ${esc(top.name)} даёт ${pct(top.share)} ВП.`);
+  if(d.loss.n) list.push(`В ${MONTHS[d.month-1]} ${d.loss.n} позиций продано ниже закупки — минус ${mln(-d.loss.sum)} ₽, проверить причины.`);
+  const weak=d.byMop.filter(m=>m.gp_m<=0).map(m=>m.mg.split(' ')[0]);
+  if(weak.length) list.push('Без ВП в текущем месяце: '+weak.join(', ')+'.');
+  if(d.unshippedTotal>0) list.push(`Закуплено у ГК, но не отгружено — ${mln(d.unshippedTotal)} ₽: риск зависших денег.`);
+  return '<h3>Комментарий</h3><ul class="q">'+list.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+}
+
+function chart(d){
+  const max=Math.max(1,...d.byMonth.map(m=>m.gp));
+  return '<div class="chart">'+d.byMonth.map(m=>`<div class="col"><span class="v">${m.gp?Math.round(m.gp/1e6):''}</span><div class="bar" style="height:${Math.max(1,Math.round(m.gp/max*130))}px"></div><span class="m">${MSH[m.m-1]}</span></div>`).join('')+'</div>';
+}
+
+function clientsTable(d){
+  if(!d.topClients.length) return '<div class="empty">Нет данных</div>';
+  return '<table><tr><th class="t">Клиент</th><th>Отгрузки</th><th>ВП</th><th>Маржа</th><th>Доля ВП</th></tr>'+
+    d.topClients.map(c=>`<tr><td class="t wrap">${esc(c.name)}</td><td>${mln(c.s)}</td><td>${mln(c.gp)}</td><td>${pct(c.mar)}</td><td>${pct(c.share)}</td></tr>`).join('')+'</table>';
+}
+
+function mopTable(d){
+  if(!d.byMop.length) return '<div class="empty">Нет данных</div>';
+  return '<table><tr><th class="t">МОП</th><th>Отгрузки</th><th>ВП</th><th>Маржа</th><th>ВП '+MONTHS[d.month-1]+'</th></tr>'+
+    d.byMop.map(m=>`<tr><td class="t">${esc(m.mg)}</td><td>${mln(m.s)}</td><td>${mln(m.gp)}</td><td>${pct(m.mar)}</td><td>${mln(m.gp_m)}</td></tr>`).join('')+'</table>';
+}
+
+function unshippedTable(d){
+  if(!d.unshipped.length) return '<div class="empty">Нет остатков</div>';
+  return '<table><tr><th class="t">Клиент</th><th>Закупка</th><th>Продажа</th><th>Заказов</th><th>Дата</th></tr>'+
+    d.unshipped.map(u=>`<tr><td class="t wrap">${esc(u.name)}</td><td>${mln(u.purch)}</td><td>${mln(u.sale)}</td><td>${u.orders}</td><td>${u.d||''}</td></tr>`).join('')+'</table>';
+}
+
+
+/* ================= веб-обвязка: данные из upr-data.enc ================= */
+let CODE=null, DATA=null;
+const b64u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function decryptBundle(code, enc){
+  const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(String(code)),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64u8(enc.s),iterations:enc.n,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64u8(enc.i)},key,b64u8(enc.c));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+async function fetchEnc(){ const r=await fetch('upr-data.enc?_='+Date.now(),{cache:'no-store'}); if(!r.ok) throw new Error('нет файла данных (HTTP '+r.status+')'); return r.json(); }
+const lsGet=(k,d)=>{ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } };
+const lsSet=(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} };
+async function tryCode(c){ try{ return await decryptBundle(c, await fetchEnc()); }catch(e){ return null; } }
+async function unlock(){
+  const saved=lsGet('upr.code',null);
+  if(saved){ const b=await tryCode(saved); if(b){ CODE=saved; DATA=b; return; } }
+  $('lock').hidden=false; setTimeout(()=>{ try{$('lockInput').focus();}catch(e){} },50);
+  await new Promise(res=>{
+    $('lockForm').onsubmit=async e=>{
+      e.preventDefault(); const v=$('lockInput').value.trim();
+      const b=/^\d{4,8}$/.test(v)?await tryCode(v):null;
+      if(b){ CODE=v; lsSet('upr.code',v); DATA=b; $('lock').hidden=true; res(); }
+      else { $('lockErr').textContent='Неверный код'; $('lockInput').value=''; }
+    };
+  });
+}
+function renderAll(){
+  const d=DATA.data;
+  $('upd').textContent='обновлено '+(DATA.built?DATA.built.slice(0,16).replace('T',' ')+' МСК':'')+(DATA.by?' · '+DATA.by:'');
+  render(d); renderSeg(d); renderDirs(d); renderMargin(d); renderMop(d);
+}
+document.addEventListener('click', e=>{ if(e.target.id==='lnkFolder') e.preventDefault(); });
+$('btnRefresh').onclick=async()=>{
+  $('btnRefresh').disabled=true; $('upd').textContent='обновляю…';
+  try{ DATA=await decryptBundle(CODE, await fetchEnc()); renderAll(); }
+  catch(e){ $('upd').textContent='ошибка: '+e.message; }
+  $('btnRefresh').disabled=false;
+};
+(async function start(){
+  await unlock();
+  renderAll();
+})();
+</script>
+</body>
+</html>
