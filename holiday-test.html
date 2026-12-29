@@ -472,6 +472,7 @@ body.mobile .dz-top td{font-size:12px;padding:6px 4px} body.mobile .dz-top th{fo
 body.mobile .dz-legend{font-size:11px}
 
 /* ======================= ПРАЗДНИЧНЫЕ ОФОРМЛЕНИЯ ======================= */
+body.holiday-on{background:transparent} /* чтобы фоновый слой следов гусениц (z-index:-1) был виден на фоне html */
 .holiday-art{display:flex;align-items:center;flex:0 0 auto;margin-left:.1vw;pointer-events:none;user-select:none}
 .holiday-art img{display:block;height:8.8vh;width:auto;max-width:22vw;object-fit:contain;filter:drop-shadow(0 .5vh 1.4vh rgba(0,0,0,.5)) drop-shadow(0 0 1.6vh rgba(140,200,255,.22));animation:hfArtIn .9s ease-out both}
 .holiday-art.rect img{border-radius:1.1vh;border:1px solid rgba(255,255,255,.16);box-shadow:0 .5vh 1.4vh rgba(0,0,0,.5);filter:drop-shadow(0 .3vh .9vh rgba(0,0,0,.4))}
