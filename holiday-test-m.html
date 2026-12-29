@@ -508,6 +508,7 @@ body.holiday-on footer{position:relative;z-index:21}
 .hcap{position:relative}
 .snowcap{position:absolute;top:-.5vh;left:5%;width:42%;height:1.5vh;border-radius:999px 999px 90% 70%/100% 100% 55% 60%;background:linear-gradient(180deg,#ffffff 0%,#f0f6fc 68%,#dce9f5 100%);box-shadow:0 .18vh .7vh rgba(0,0,0,.32);pointer-events:none;z-index:5;opacity:.97;animation:hfCapIn .5s ease-out both}
 .snowcap.s2{left:auto;right:6%;width:26%;height:1.05vh;opacity:.9}
+.snowcap.in{top:0;border-radius:0 0 999px 999px/0 0 100% 100%;height:1.05vh;opacity:.92;box-shadow:0 .25vh .7vh rgba(0,0,0,.28)}
 @keyframes hfCapIn{from{opacity:0;transform:translateY(-.8vh)}to{opacity:.97;transform:none}}
 body.mobile .snowcap{height:6px;top:-3px}
 
@@ -2070,14 +2071,31 @@ async function unlock(){
 
   if(H.fx==='snow'){
     flakes();
-    // сугробы снизу
+    // сугробы снизу (в свободном месте футера)
     const dr=document.createElement('div'); dr.className='holiday-drifts';
     dr.innerHTML='<i class="d1"></i><i class="d2"></i><i class="d3"></i>';
     document.body.appendChild(dr);
+    function placeDrifts(){
+      const f=document.querySelector('footer'); if(!f) return;
+      const fr=f.getBoundingClientRect(); if(!fr.width) return;
+      let left=fr.left+8;
+      for(const e of f.children){ if(e.id==='fNext'||e.classList.contains('sp')) continue; if(!String(e.textContent||'').trim()) continue; const r=e.getBoundingClientRect(); if(r.width) left=Math.max(left,r.right+10); }
+      const nx=document.getElementById('fNext'); const nr=nx&&String(nx.textContent||'').trim()?nx.getBoundingClientRect():null;
+      const right=(nr&&nr.width?nr.left:fr.right)-16;
+      const gap=right-left;
+      if(gap<200){ dr.style.display='none'; return; }
+      dr.style.display='';
+      const d1=dr.querySelector('.d1'), d2=dr.querySelector('.d2'), d3=dr.querySelector('.d3');
+      const px=Math.min(gap*0.16, 16*window.innerWidth/100);
+      d1.style.left=Math.round(left+gap*0.06)+'px';
+      d2.style.left=Math.round(left+gap*0.52)+'px';
+      d3.style.left=Math.round(left+gap*0.80)+'px';
+    }
+    window.addEventListener('resize', placeDrifts);
     // снежные шапки на блоках
     const caps=new Set();
-    const cands=()=>[...document.querySelectorAll('.screen.active .panel, .screen.active .rp, .tile')].filter(e=>e.offsetParent!==null && e.getBoundingClientRect().width>90 && getComputedStyle(e).overflow==='visible');
-    function dropCap(el){ if(!el || caps.has(el)) return; el.classList.add('hcap'); const s=document.createElement('i'); s.className='snowcap'+(Math.random()<.35?' s2':''); s.style.width=(24+Math.random()*28).toFixed(0)+'%'; el.appendChild(s); caps.add(el); }
+    const cands=()=>[...document.querySelectorAll('.screen.active .panel, .screen.active .rp, .tile')].filter(e=>e.offsetParent!==null && e.getBoundingClientRect().width>90);
+    function dropCap(el){ if(!el || caps.has(el)) return; el.classList.add('hcap'); const inside=getComputedStyle(el).overflow==='hidden'; const s=document.createElement('i'); s.className='snowcap'+(inside?' in':'')+(Math.random()<.35?' s2':''); s.style.width=(24+Math.random()*28).toFixed(0)+'%'; el.appendChild(s); caps.add(el); }
     function clearCaps(list){ for(const el of [...caps]){ if(list && !list.includes(el)){ el.querySelectorAll('.snowcap').forEach(x=>x.remove()); el.classList.remove('hcap'); caps.delete(el); } } }
     function capsTick(){
       const c=cands(); clearCaps(c);
@@ -2085,8 +2103,8 @@ async function unlock(){
       const pool=c.filter(e=>!caps.has(e)); const k=Math.min(pool.length, 1+Math.floor(Math.random()*3));
       for(let i=0;i<k;i++){ dropCap(pool.splice(Math.floor(Math.random()*pool.length),1)[0]); }
     }
-    try{ const origShow=window.show; window.show=function(i){ origShow(i); setTimeout(capsTick,180); }; }catch(e){}
-    setTimeout(capsTick, 900); setInterval(capsTick, 8000);
+    try{ const origShow=window.show; window.show=function(i){ origShow(i); setTimeout(()=>{ capsTick(); placeDrifts(); },180); }; }catch(e){}
+    setTimeout(()=>{ capsTick(); placeDrifts(); }, 900); setInterval(()=>{ capsTick(); placeDrifts(); }, 8000);
   } else if(H.fx==='petals'){ glyphs(H.glyphs||['🌸']); }
   else if(H.fx==='confetti'){ confetti(H.colors||['#fff']); }
   else if(H.fx==='stars'){ glyphs(H.glyphs||['✦'], H.glyphColor); }
