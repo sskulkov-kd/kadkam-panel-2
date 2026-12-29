@@ -2067,7 +2067,7 @@ async function unlock(){
   document.body.classList.add('holiday-on','holiday-'+H.id);
   const rnd=(a,b)=>a+Math.random()*(b-a);
   const W=()=>window.innerWidth||1920;
-  const onShow=[];
+  const onShow=[], afterRender=[];
   try{ const origShow=window.show; window.show=function(i){ origShow(i); setTimeout(()=>onShow.forEach(f=>{ try{ f(); }catch(e){} }),200); }; }catch(e){}
 
   // ---- общие SVG-определения (градиент снега) ----
@@ -2135,7 +2135,8 @@ async function unlock(){
       dr.querySelector('.d3').style.left=Math.round(g.left+g.gap*0.80)+'px';
     }
     window.addEventListener('resize', placeDrifts);
-    onShow.push(()=>{ capsTick(); placeDrifts(); });
+    onShow.push(()=>{ placeDrifts(); });
+    afterRender.push(()=>{ capsTick(); placeDrifts(); });
 
     // снежные шапки (SVG с неровным краем) + сосульки
     const caps=new Set();
@@ -2247,8 +2248,12 @@ async function unlock(){
       for(let i=0;i<k;i++) addRibbon(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
     }
     onShow.push(ribTick);
+    afterRender.push(()=>{ ribTick(); placeVictory(); });
     setTimeout(ribTick, 800); setInterval(ribTick, 9000);
   }
+
+  // после каждой отрисовки экрана — восстановить/обновить декор
+  try{ const oR=window.render; window.render=function(){ const r=oR.apply(this,arguments); setTimeout(()=>afterRender.forEach(f=>{ try{ f(); }catch(e){} }),120); return r; }; }catch(e){}
 })();
 
 </script>
