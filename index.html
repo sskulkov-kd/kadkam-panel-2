@@ -2212,6 +2212,13 @@ async function unlock(){
     setTimeout(ribTick, 800);
   }
 
+  // кнопка «Обновить» перезагружает страницу целиком (с обходом кэша),
+  // чтобы подхватывались новые версии страницы и оформления, а не только данные
+  try{
+    const rb=document.getElementById('btnRefresh');
+    if(rb) rb.onclick=function(){ try{ const u=new URL(location.href); u.searchParams.set('r', String(Date.now())); location.href=u.toString(); }catch(e){ try{ location.reload(); }catch(x){} } };
+  }catch(e){}
+
   // после каждой отрисовки экрана — восстановить/обновить декор
   try{ const oR=window.render; window.render=function(){ const r=oR.apply(this,arguments); setTimeout(()=>afterRender.forEach(f=>{ try{ f(); }catch(e){} }),120); return r; }; }catch(e){}
 })();
