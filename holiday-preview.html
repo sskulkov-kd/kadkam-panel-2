@@ -515,11 +515,11 @@ body.mobile .snowcap-img.in{top:0;height:26px}
 
 /* --- 23 февраля и 9 мая: следы гусениц танка — по диагонали на фоне --- */
 .holiday-tracks{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-.holiday-tracks i{position:absolute;left:-18vw;width:136vw;height:7.2vh;background:url(holiday/track-h.png) repeat-x 0 0;background-size:auto 100%;opacity:.62;transform:rotate(-18deg);transform-origin:50% 50%;
+.holiday-tracks i{position:absolute;left:-18vw;width:136vw;height:7.2vh;background:url(holiday/track-h.png) repeat-x 0 0;background-size:auto 100%;opacity:.72;filter:brightness(1.85) contrast(1.05);transform:rotate(-18deg);transform-origin:50% 50%;
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10%,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 10%,#000 86%,transparent 100%)}
 .holiday-tracks i.t1{top:48vh;animation:hfTrackIn 2.4s ease-out both}
-.holiday-tracks i.t2{top:60vh;opacity:.48;animation:hfTrackIn 2.4s .35s ease-out both}
-@keyframes hfTrackIn{from{opacity:0}to{opacity:.62}}
+.holiday-tracks i.t2{top:60vh;opacity:.58;animation:hfTrackIn 2.4s .35s ease-out both}
+@keyframes hfTrackIn{from{opacity:0}to{opacity:.72}}
 body.mobile .holiday-tracks i{height:44px}
 
 /* --- 8 марта: травка и реалистичные цветы, вырастающие снизу --- */
@@ -540,8 +540,8 @@ body.mobile .gcorner{width:6.4vh;height:6.4vh}
 body.mobile .gcorner i{left:.15vh;top:.325vh;width:9.5vh;height:2.35vh}
 
 .hv-item{position:fixed;bottom:.2vh;z-index:19;pointer-events:none;filter:drop-shadow(0 .45vh .9vh rgba(0,0,0,.55));animation:hfArtIn .8s ease-out both}
-.hv-item img{display:block;height:9vh;width:auto}
-body.mobile .hv-item img{height:64px}
+.hv-item img{display:block;height:6.2vh;width:auto}
+body.mobile .hv-item img{height:44px}
 
 </style>
 </head>
@@ -2135,7 +2135,8 @@ async function unlock(){
     function capsTick(){
       const c=cands(); clearCaps(c);
       for(const el of [...caps]){ if(Math.random()<.45){ el.querySelectorAll('.snowcap-img').forEach(x=>x.remove()); el.classList.remove('hcap'); caps.delete(el); } }
-      const pool=c.filter(e=>!caps.has(e)); const k=Math.min(pool.length, 1+Math.floor(Math.random()*3));
+      if(caps.size>=4) return;
+      const pool=c.filter(e=>!caps.has(e)); const k=Math.min(pool.length, 1+Math.floor(Math.random()*3), 4-caps.size);
       for(let i=0;i<k;i++){ dropCap(pool.splice(Math.floor(Math.random()*pool.length),1)[0]); }
     }
     setTimeout(()=>{ capsTick(); placeDrifts(); }, 900);
@@ -2198,12 +2199,13 @@ async function unlock(){
     function ribClear(list){ for(const el of [...ribs]){ if(list && !list.includes(el)){ el.querySelectorAll('.gcorner').forEach(x=>x.remove()); el.classList.remove('hcap'); ribs.delete(el); } } }
     function ribTick(){
       const c=cands(); ribClear(c);
-      for(const el of [...ribs]){ if(Math.random()<.4){ el.querySelectorAll('.gcorner').forEach(x=>x.remove()); el.classList.remove('hcap'); ribs.delete(el); } }
-      const pool=c.filter(e=>!ribs.has(e)); const k=Math.min(pool.length, 1+Math.floor(Math.random()*2)); // 1–2 блока
+      // в каждом разделе — 1–2 блока с лентой
+      for(const el of [...ribs]){ el.querySelectorAll('.gcorner').forEach(x=>x.remove()); el.classList.remove('hcap'); ribs.delete(el); }
+      const pool=c.slice(); const k=Math.min(pool.length, 1+Math.floor(Math.random()*2));
       for(let i=0;i<k;i++) addRibbon(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
     }
     onShow.push(ribTick);
-    setTimeout(ribTick, 800); setInterval(ribTick, 9000);
+    setTimeout(ribTick, 800);
   }
 
   // после каждой отрисовки экрана — восстановить/обновить декор
