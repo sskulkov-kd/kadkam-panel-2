@@ -514,12 +514,12 @@ body.mobile .snowcap-img{height:30px;top:-10px}
 body.mobile .snowcap-img.in{top:0;height:26px}
 
 /* --- 23 февраля и 9 мая: следы гусениц танка — по диагонали на фоне --- */
-.holiday-tracks{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-.holiday-tracks i{position:absolute;left:-18vw;width:136vw;height:7.2vh;background:url(holiday/track-h.png) repeat-x 0 0;background-size:auto 100%;opacity:.72;filter:brightness(1.85) contrast(1.05);transform:rotate(-18deg);transform-origin:50% 50%;
+.holiday-tracks{position:fixed;inset:0;z-index:19;pointer-events:none;overflow:hidden}
+.holiday-tracks i{position:absolute;left:-18vw;width:136vw;height:7.2vh;background:url(holiday/track-h.png) repeat-x 0 0;background-size:auto 100%;opacity:.55;filter:brightness(2.0) contrast(1.05);transform:rotate(-18deg);transform-origin:50% 50%;
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10%,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 10%,#000 86%,transparent 100%)}
 .holiday-tracks i.t1{top:48vh;animation:hfTrackIn 2.4s ease-out both}
-.holiday-tracks i.t2{top:60vh;opacity:.58;animation:hfTrackIn 2.4s .35s ease-out both}
-@keyframes hfTrackIn{from{opacity:0}to{opacity:.72}}
+.holiday-tracks i.t2{top:60vh;opacity:.42;animation:hfTrackIn 2.4s .35s ease-out both}
+@keyframes hfTrackIn{from{opacity:0}to{opacity:.55}}
 body.mobile .holiday-tracks i{height:44px}
 
 /* --- 8 марта: травка и реалистичные цветы, вырастающие снизу --- */
@@ -539,6 +539,10 @@ body.holiday-mar8 footer{color:#f0f8ea;text-shadow:0 1px 3px rgba(0,0,0,.9)}
 body.mobile .gcorner{width:6.4vh;height:6.4vh}
 body.mobile .gcorner i{left:.15vh;top:.325vh;width:9.5vh;height:2.35vh}
 
+.hv-head{height:7.8vh;width:auto;flex:0 0 auto;margin-left:-.35vw;filter:drop-shadow(0 .4vh .8vh rgba(0,0,0,.5));animation:hfArtIn .8s ease-out both}
+.hv-head.guard{height:8.6vh}
+body.mobile .hv-head{height:40px}
+body.mobile .hv-head.guard{height:44px}
 .hv-item{position:fixed;bottom:.2vh;z-index:19;pointer-events:none;filter:drop-shadow(0 .45vh .9vh rgba(0,0,0,.55));animation:hfArtIn .8s ease-out both}
 .hv-item img{display:block;height:6.2vh;width:auto}
 body.mobile .hv-item img{height:44px}
@@ -2117,7 +2121,13 @@ async function unlock(){
     // снежные шапки с сосульками — из присланной картинки (отдельные фрагменты)
     const CAPS=['holiday/snowcap-1.png','holiday/snowcap-2.png','holiday/snowcap-3.png','holiday/snowcap-4.png','holiday/snowcap-5.png'];
     const caps=new Set();
-    const cands=()=>[...document.querySelectorAll('.screen.active .panel, .screen.active .rp, .tile')].filter(e=>e.offsetParent!==null && e.getBoundingClientRect().width>90);
+    const ok=el=>el.offsetParent!==null && el.getBoundingClientRect().width>90;
+    // шапки — только в один «ряд»: либо плитки, либо панели (не одновременно, иначе снег двумя ярусами)
+    const cands=()=>{
+      const tiles=[...document.querySelectorAll('.tile')].filter(ok);
+      const panels=[...document.querySelectorAll('.screen.active .panel, .screen.active .rp')].filter(ok);
+      return (tiles.length && Math.random()<.5) ? tiles : panels;
+    };
     function dropCap(el){
       if(!el||caps.has(el)) return;
       el.classList.add('hcap');
@@ -2154,7 +2164,7 @@ async function unlock(){
     const FL=['holiday/flower1.webp','holiday/flower2.webp','holiday/flower3.webp'];
     const spots=MOB
       ? [{x:2,t:0,h:13},{x:22,t:1,h:12},{x:43,t:2,h:13},{x:63,t:0,h:12},{x:82,t:1,h:13}]
-      : [{x:3,t:0,h:20},{x:16,t:2,h:14.5},{x:29,t:1,h:19},{x:45,t:0,h:16},{x:59,t:2,h:19},{x:74,t:1,h:17},{x:89,t:0,h:18}];
+      : [{x:3,t:0,h:16},{x:17,t:2,h:11.8},{x:30,t:1,h:15.2},{x:46,t:0,h:12.8},{x:60,t:2,h:15.2},{x:75,t:1,h:13.6},{x:90,t:0,h:14.4}];
     spots.forEach((sp,i)=>{
       const b=document.createElement('span'); b.className='flwbox';
       b.style.cssText='left:'+(sp.x+rnd(-1.2,1.2)).toFixed(1)+'vw;--h:'+sp.h+'vh;';
@@ -2177,19 +2187,14 @@ async function unlock(){
   // ----- 9 МАЯ: георгиевская лента (фото) на углах, медаль и значок «Гвардия» (фото), следы гусениц -----
   if(H.fx==='may9'){
     tankTracks();
-    const mk=(id,src)=>{ const d=document.createElement('div'); d.className='hv-item'; d.id=id; const im=document.createElement('img'); im.src=src; im.alt=''; d.appendChild(im); document.body.appendChild(d); return d; };
-    const m=mk('hvMedal','holiday/medal.webp');
-    const g=mk('hvGuard','holiday/guard.webp');
-    function placeVictory(){
-      const fg=footerGap(); if(!fg || fg.gap<300){ m.style.display='none'; g.style.display='none'; return; }
-      m.style.display=''; g.style.display='';
-      m.style.left=Math.round(fg.left+fg.gap*0.10)+'px';
-      g.style.left=Math.round(fg.left+fg.gap*0.56)+'px';
-    }
-    window.addEventListener('resize', placeVictory);
-    onShow.push(placeVictory);
-    afterRender.push(()=>{ ribTick(); placeVictory(); });
-    setTimeout(placeVictory, 900); setTimeout(placeVictory, 2000);
+    // медаль «За отвагу» и значок «Гвардия» — в шапке справа от картинки праздника
+    (function(){
+      const art=document.getElementById('holidayArt'); if(!art) return;
+      const mk=(cls,src)=>{ const im=document.createElement('img'); im.className='hv-head '+cls; im.src=src; im.alt=''; return im; };
+      const med=mk('medal','holiday/medal.webp'), grd=mk('guard','holiday/guard.webp');
+      art.parentNode.insertBefore(med, art.nextSibling);
+      art.parentNode.insertBefore(grd, med.nextSibling);
+    })();
 
     // георгиевская лента на углу 1–2 блоков в разделе
     const ribs=new Set();
