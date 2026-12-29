@@ -492,7 +492,7 @@ body.mobile .holiday-art.hcard .ht{font-size:13px;white-space:normal}
 @keyframes hfFall{from{transform:translate3d(0,-6vh,0)}to{transform:translate3d(var(--dx,0px),114vh,0)}}
 @keyframes hfSway{from{transform:translateX(calc(-1 * var(--sw,10px)))}to{transform:translateX(var(--sw,10px))}}
 
-/* --- Новый год: сугробы, снежные шапки (SVG), сосульки --- */
+/* --- Новый год: сугробы, снежные шапки с сосульками (картинки) --- */
 .holiday-drifts{position:fixed;left:0;right:0;bottom:0;height:5vh;pointer-events:none;z-index:19;overflow:hidden}
 .holiday-drifts i{position:absolute;bottom:0;display:block;border-radius:50% 50% 0 0/100% 100% 0 0;background:linear-gradient(180deg,#fff 0%,#eef5fc 70%,#d9e6f3 100%);box-shadow:0 -.25vh 1vh rgba(255,255,255,.2);animation:hfDrift 1.1s ease-out both}
 .holiday-drifts .d1{left:1.2vw;width:16vw;height:2.9vh}
@@ -506,59 +506,41 @@ body.mobile .holiday-drifts .d3{width:14vw;height:6px}
 body.holiday-on footer{position:relative;z-index:21}
 
 .hcap{position:relative}
-.snowcap{position:absolute;top:-1.05vh;left:4%;width:44%;height:2.05vh;pointer-events:none;z-index:5;overflow:visible;filter:drop-shadow(0 .22vh .45vh rgba(0,0,0,.42));animation:hfCapIn .5s ease-out both}
-.snowcap path{fill:url(#hfSnowGrad)}
-.snowcap.s2{left:auto;right:5%;width:26%;height:1.55vh}
-.snowcap.in{top:0;height:1.35vh;border-radius:0}
+.snowcap-img{position:absolute;top:-1.05vh;left:3%;pointer-events:none;z-index:6;width:auto;max-width:none;height:var(--h,3.2vh);filter:drop-shadow(0 .25vh .5vh rgba(0,0,0,.45));animation:hfCapIn .5s ease-out both}
+.snowcap-img.in{top:0;height:var(--h,2.8vh)}
 @keyframes hfCapIn{from{opacity:0;transform:translateY(-.8vh)}to{opacity:1;transform:none}}
-body.mobile .snowcap{height:10px;top:-5px}
-body.mobile .snowcap.s2{height:8px}
-body.mobile .snowcap.in{top:0}
+body.mobile .snowcap-img{height:30px;top:-10px}
+body.mobile .snowcap-img.in{top:0;height:26px}
 
-.icicles{position:absolute;left:5%;bottom:-1.55vh;height:2.1vh;display:flex;align-items:flex-start;gap:.14vw;pointer-events:none;z-index:4;filter:drop-shadow(0 .12vh .2vh rgba(0,0,0,.3));animation:hfCapIn .55s ease-out both}
-.icicles i{display:block;width:.5vw;min-width:4px;max-width:11px;height:var(--h,1.4vh);background:linear-gradient(180deg,#ffffff 0%,#d8eefa 40%,rgba(168,220,246,.78) 100%);clip-path:polygon(0 0,100% 0,52% 100%);border-radius:1px 1px 0 0}
-body.mobile .icicles{display:none}
+/* --- 23 февраля и 9 мая: следы гусениц танка — по диагонали на фоне --- */
+.holiday-tracks{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.holiday-tracks i{position:absolute;left:-18vw;width:136vw;height:7.2vh;background:url(holiday/track-h.png) repeat-x 0 0;background-size:auto 100%;opacity:.62;transform:rotate(-18deg);transform-origin:50% 50%;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10%,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 10%,#000 86%,transparent 100%)}
+.holiday-tracks i.t1{top:48vh;animation:hfTrackIn 2.4s ease-out both}
+.holiday-tracks i.t2{top:60vh;opacity:.48;animation:hfTrackIn 2.4s .35s ease-out both}
+@keyframes hfTrackIn{from{opacity:0}to{opacity:.62}}
+body.mobile .holiday-tracks i{height:44px}
 
-/* --- 23 февраля и 9 мая: следы гусениц танка внизу --- */
-.holiday-tracks{position:fixed;left:0;right:0;bottom:0;height:5.6vh;z-index:18;pointer-events:none;overflow:hidden;
-  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%)}
-.holiday-tracks i{position:absolute;left:-2%;right:-2%;height:2.35vh;opacity:.55;border-radius:.35vh;
-  background:repeating-linear-gradient(100deg, rgba(12,11,10,.92) 0 .52vw, rgba(40,38,34,.55) .52vw .86vw, rgba(15,14,12,.35) .86vw 1.05vw, transparent 1.05vw 1.6vw);
-  animation:hfTrackIn 1.6s ease-out both}
-.holiday-tracks i.t1{bottom:3.05vh}
-.holiday-tracks i.t2{bottom:.35vh;animation-delay:.25s}
-@keyframes hfTrackIn{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
-.holiday-tracks i.t1{animation-name:hfTrackIn1}
-@keyframes hfTrackIn1{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:.55;clip-path:inset(0 0 0 0)}}
-.holiday-tracks i.t2{animation-name:hfTrackIn2}
-@keyframes hfTrackIn2{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:.55;clip-path:inset(0 0 0 0)}}
-body.mobile .holiday-tracks{height:4vh}
-body.mobile .holiday-tracks i{height:1.5vh}
-
-/* --- 8 марта: травка и цветы, вырастающие снизу --- */
+/* --- 8 марта: травка и реалистичные цветы, вырастающие снизу --- */
 .holiday-grass{position:fixed;left:0;right:0;bottom:0;height:16vh;z-index:19;pointer-events:none;overflow:visible}
 .holiday-grass .blade{position:absolute;bottom:-.4vh;display:block;transform-origin:50% 100%;border-radius:70% 70% 0 0/100% 100% 0 0;background:linear-gradient(180deg,#8fd06b 0%,#56a64a 42%,#2f7231 100%);animation:hfGrow 1.1s cubic-bezier(.2,.8,.3,1) both}
 @keyframes hfGrow{from{transform:rotate(var(--r,0deg)) scaleY(0);opacity:.2}to{transform:rotate(var(--r,0deg)) scaleY(1);opacity:1}}
-.sprout{position:absolute;bottom:0;width:3.2vh;height:var(--h,6vh);transform-origin:50% 100%;animation:hfGrow 1.35s cubic-bezier(.2,.8,.3,1) both;pointer-events:none}
-.sprout .sw{position:absolute;inset:0;transform-origin:50% 100%;animation:hfFlowerSway 3.4s ease-in-out infinite alternate}
-@keyframes hfFlowerSway{from{transform:rotate(-2.4deg)}to{transform:rotate(2.4deg)}}
-.sprout .stem{position:absolute;left:50%;bottom:0;width:.34vh;min-width:2px;height:100%;margin-left:-.17vh;background:linear-gradient(180deg,#5da44e,#2e6b2e);border-radius:2px}
-.sprout .lf{position:absolute;left:50%;bottom:20%;width:2.1vh;height:1vh;min-height:6px;background:linear-gradient(90deg,#4d9b45,#2f7231);border-radius:0 100% 0 100%;transform:rotate(-26deg);transform-origin:0 50%}
-.sprout .lf.r{bottom:36%;transform:rotate(-154deg);border-radius:100% 0 100% 0}
-.sprout .bloom{position:absolute;left:50%;top:-1.6vh;transform:translateX(-50%);font-size:3vh;line-height:1;filter:drop-shadow(0 .2vh .3vh rgba(0,0,0,.35))}
-body.mobile .holiday-grass{height:2.6vh}
+.flwbox{position:absolute;bottom:-.3vh;height:var(--h,18vh);pointer-events:none}
+.flwsw{display:block;height:100%;transform-origin:50% 100%;animation:hfFlowerSway 4.4s ease-in-out infinite alternate}
+@keyframes hfFlowerSway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+.flw{display:block;height:100%;width:auto;transform-origin:50% 100%;animation:hfGrow 1.5s cubic-bezier(.2,.8,.3,1) both;filter:drop-shadow(0 .35vh .6vh rgba(0,0,0,.35))}
+body.mobile .holiday-grass{height:16vh}
 body.holiday-mar8 footer{color:#f0f8ea;text-shadow:0 1px 3px rgba(0,0,0,.9)}
 
-/* --- 9 мая: георгиевские ленты на углах блоков, медаль и значок гвардии --- */
-.gcorner{position:absolute;top:0;right:0;width:8.6vh;height:8.6vh;overflow:hidden;border-top-right-radius:1.2vh;pointer-events:none;z-index:6;animation:hfCapIn .55s ease-out both}
-.gcorner i{position:absolute;left:.6vh;top:1.325vh;width:12vh;height:1.35vh;transform:rotate(45deg);transform-origin:center;border-radius:2px;box-shadow:0 .25vh .55vh rgba(0,0,0,.55);
-  background:repeating-linear-gradient(90deg,#e8a020 0 20%,#191714 20% 40%,#e8a020 40% 60%,#191714 60% 80%,#e8a020 80% 100%)}
-body.mobile .gcorner{width:5.6vh;height:5.6vh}
-body.mobile .gcorner i{left:.5vh;top:.85vh;width:8vh;height:1vh}
+/* --- 9 мая: георгиевская лента на углу (фото), медаль и значок «Гвардия» --- */
+.gcorner{position:absolute;top:0;right:0;width:10.5vh;height:10.5vh;overflow:hidden;border-top-right-radius:1.2vh;pointer-events:none;z-index:6;animation:hfCapIn .55s ease-out both}
+.gcorner i{position:absolute;left:.5vh;top:.65vh;width:15vh;height:3.7vh;transform:rotate(45deg);transform-origin:center;background:url(holiday/georg-ribbon.png) center/100% 100% no-repeat;filter:drop-shadow(0 .25vh .5vh rgba(0,0,0,.55))}
+body.mobile .gcorner{width:6.4vh;height:6.4vh}
+body.mobile .gcorner i{left:.15vh;top:.325vh;width:9.5vh;height:2.35vh}
 
-.hv-item{position:fixed;bottom:.3vh;z-index:19;pointer-events:none;filter:drop-shadow(0 .45vh .9vh rgba(0,0,0,.55));animation:hfArtIn .8s ease-out both}
-.hv-item svg{display:block;height:6.4vh;width:auto}
-body.mobile .hv-item svg{height:44px}
+.hv-item{position:fixed;bottom:.2vh;z-index:19;pointer-events:none;filter:drop-shadow(0 .45vh .9vh rgba(0,0,0,.55));animation:hfArtIn .8s ease-out both}
+.hv-item img{display:block;height:9vh;width:auto}
+body.mobile .hv-item img{height:64px}
 
 </style>
 </head>
@@ -2052,7 +2034,7 @@ async function unlock(){
     {id:'may1',      f:430,  t:502,  img:'holiday/may1.webp',      greeting:'С 1 Мая!'},
     {id:'may9',      f:508,  t:510,  img:'holiday/may9.webp',      greeting:'С Днём Победы!',            fx:'may9'},
     {id:'jun12',     f:611,  t:613,  img:'holiday/jun12.webp',     greeting:'С Днём России!',            rect:true},
-    {id:'nov4',      f:1103, t:1105, emoji:'🤝',                    greeting:'С Днём народного единства!'}
+    {id:'nov4',      f:1103, t:1105, img:'holiday/nov4.webp',      greeting:'С Днём народного единства!'}
   ];
   let H=null;
   try{
@@ -2066,15 +2048,9 @@ async function unlock(){
   document.body.classList.add('holiday-on','holiday-'+H.id);
   const rnd=(a,b)=>a+Math.random()*(b-a);
   const W=()=>window.innerWidth||1920;
+  const MOB=(typeof CONFIG!=='undefined'&&CONFIG.MOBILE)||document.body.classList.contains('mobile');
   const onShow=[], afterRender=[];
   try{ const origShow=window.show; window.show=function(i){ origShow(i); setTimeout(()=>onShow.forEach(f=>{ try{ f(); }catch(e){} }),200); }; }catch(e){}
-
-  // ---- общие SVG-определения (градиент снега) ----
-  (function(){
-    const w=document.createElement('div');
-    w.innerHTML='<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs><linearGradient id="hfSnowGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#f4faff"/><stop offset="1" stop-color="#d5e5f4"/></linearGradient></defs></svg>';
-    document.body.appendChild(w.firstChild);
-  })();
 
   // ---- 1) картинка/открытка справа от названия экрана ----
   (function(){
@@ -2137,41 +2113,26 @@ async function unlock(){
     onShow.push(()=>{ placeDrifts(); });
     afterRender.push(()=>{ capsTick(); placeDrifts(); });
 
-    // снежные шапки (SVG с неровным краем) + сосульки
+    // снежные шапки с сосульками — из присланной картинки (отдельные фрагменты)
+    const CAPS=['holiday/snowcap-1.png','holiday/snowcap-2.png','holiday/snowcap-3.png','holiday/snowcap-4.png','holiday/snowcap-5.png'];
     const caps=new Set();
-    const SNOW_PATHS=[
-      'M2,24 C8,16 18,12 32,11 C44,10 48,14 60,11 C72,8 78,4 92,6 C104,8 112,13 124,11 C136,9 146,4 160,7 C172,10 182,7 196,12 C208,15 214,19 218,24 Z',
-      'M2,24 C8,15 20,9 36,10 C50,11 58,6 74,7 C90,8 98,12 112,9 C126,6 138,4 152,8 C166,12 178,8 192,12 C204,15 212,19 218,24 Z'
-    ];
-    function snowcapSvg(){
-      const w=document.createElement('div');
-      w.innerHTML='<svg class="snowcap" viewBox="0 0 220 24" preserveAspectRatio="none" aria-hidden="true"><path d="'+SNOW_PATHS[Math.floor(Math.random()*SNOW_PATHS.length)]+'"/></svg>';
-      return w.firstChild;
-    }
     const cands=()=>[...document.querySelectorAll('.screen.active .panel, .screen.active .rp, .tile')].filter(e=>e.offsetParent!==null && e.getBoundingClientRect().width>90);
-    function addIcicles(el){
-      if(el.querySelector('.icicles')) return;
-      const ic=document.createElement('span'); ic.className='icicles';
-      const n=4+Math.floor(Math.random()*4);
-      for(let i=0;i<n;i++){ const s=document.createElement('i'); s.style.setProperty('--h', rnd(.6,2.1).toFixed(2)+'vh'); s.style.width=(0.5+rnd(0,.5)).toFixed(2)+'vw'; ic.appendChild(s); }
-      ic.style.left=(4+Math.random()*34).toFixed(0)+'%';
-      el.appendChild(ic);
-    }
     function dropCap(el){
       if(!el||caps.has(el)) return;
       el.classList.add('hcap');
       const inside=getComputedStyle(el).overflow==='hidden';
-      const svg=snowcapSvg();
-      if(Math.random()<.35) svg.classList.add('s2');
-      if(inside) svg.classList.add('in'); else if(Math.random()<.5) svg.style.width=(26+Math.random()*22).toFixed(0)+'%';
-      el.appendChild(svg);
-      if(!inside && Math.random()<.72) addIcicles(el);
+      const im=document.createElement('img'); im.className='snowcap-img'+(inside?' in':''); im.alt='';
+      im.src=CAPS[Math.floor(Math.random()*CAPS.length)];
+      const h=inside ? rnd(2.3,3.0) : rnd(2.6,3.5);
+      im.style.setProperty('--h', h.toFixed(2)+'vh');
+      if(!inside) im.style.left=(2+Math.random()*34).toFixed(0)+'%';
+      el.appendChild(im);
       caps.add(el);
     }
-    function clearCaps(list){ for(const el of [...caps]){ if(list && !list.includes(el)){ el.querySelectorAll('.snowcap,.icicles').forEach(x=>x.remove()); el.classList.remove('hcap'); caps.delete(el); } } }
+    function clearCaps(list){ for(const el of [...caps]){ if(list && !list.includes(el)){ el.querySelectorAll('.snowcap-img').forEach(x=>x.remove()); el.classList.remove('hcap'); caps.delete(el); } } }
     function capsTick(){
       const c=cands(); clearCaps(c);
-      for(const el of [...caps]){ if(Math.random()<.45){ el.querySelectorAll('.snowcap,.icicles').forEach(x=>x.remove()); el.classList.remove('hcap'); caps.delete(el); } }
+      for(const el of [...caps]){ if(Math.random()<.45){ el.querySelectorAll('.snowcap-img').forEach(x=>x.remove()); el.classList.remove('hcap'); caps.delete(el); } }
       const pool=c.filter(e=>!caps.has(e)); const k=Math.min(pool.length, 1+Math.floor(Math.random()*3));
       for(let i=0;i<k;i++){ dropCap(pool.splice(Math.floor(Math.random()*pool.length),1)[0]); }
     }
@@ -2179,7 +2140,7 @@ async function unlock(){
     setInterval(()=>{ capsTick(); placeDrifts(); }, 8000);
   }
 
-  // ----- 8 МАРТА: травка и цветы, вырастающие снизу -----
+  // ----- 8 МАРТА: травка и реалистичные цветы, вырастающие снизу -----
   if(H.fx==='mar8'){
     const gr=document.createElement('div'); gr.className='holiday-grass'; document.body.appendChild(gr);
     const w=W(); const nb=Math.round(w/15);
@@ -2188,18 +2149,21 @@ async function unlock(){
       b.style.cssText='left:'+(i/nb*100+rnd(-.8,.8)).toFixed(2)+'vw;width:'+rnd(.45,1.05).toFixed(2)+'vw;height:'+rnd(1.3,4.0).toFixed(2)+'vh;--r:'+rnd(-28,28).toFixed(0)+'deg;animation-delay:'+rnd(0,.8).toFixed(2)+'s;animation-duration:'+rnd(.9,1.6).toFixed(2)+'s;'+(Math.random()<.4?'filter:brightness(1.18);':'');
       gr.appendChild(b);
     }
-    const em=['🌷','🌷','🌷','🌼','🌷','🌸'];
-    const ns=Math.max(6, Math.min(14, Math.round(w/140)));
-    for(let i=0;i<ns;i++){
-      const s=document.createElement('span'); s.className='sprout';
-      s.style.cssText='left:'+(2+(i+.5)/ns*96+rnd(-2,2)).toFixed(1)+'vw;--h:'+rnd(5.2,10.5).toFixed(1)+'vh;animation-delay:'+(.15+i*.09+rnd(0,.25)).toFixed(2)+'s';
-      const sw=document.createElement('span'); sw.className='sw'; sw.style.animationDelay='-'+rnd(0,3).toFixed(1)+'s';
-      sw.innerHTML='<i class="stem"></i><i class="lf"></i><i class="lf r"></i><span class="bloom">'+em[i%em.length]+'</span>';
-      s.appendChild(sw); gr.appendChild(s);
-    }
+    const FL=['holiday/flower1.webp','holiday/flower2.webp','holiday/flower3.webp'];
+    const spots=MOB
+      ? [{x:2,t:0,h:13},{x:22,t:1,h:12},{x:43,t:2,h:13},{x:63,t:0,h:12},{x:82,t:1,h:13}]
+      : [{x:3,t:0,h:20},{x:16,t:2,h:14.5},{x:29,t:1,h:19},{x:45,t:0,h:16},{x:59,t:2,h:19},{x:74,t:1,h:17},{x:89,t:0,h:18}];
+    spots.forEach((sp,i)=>{
+      const b=document.createElement('span'); b.className='flwbox';
+      b.style.cssText='left:'+(sp.x+rnd(-1.2,1.2)).toFixed(1)+'vw;--h:'+sp.h+'vh;';
+      const sw=document.createElement('span'); sw.className='flwsw'; sw.style.animationDelay='-'+rnd(0,3).toFixed(1)+'s';
+      const im=document.createElement('img'); im.className='flw'; im.src=FL[sp.t]; im.alt='';
+      im.style.animationDelay=(.15+i*.12+rnd(0,.25)).toFixed(2)+'s';
+      sw.appendChild(im); b.appendChild(sw); gr.appendChild(b);
+    });
   }
 
-  // ----- следы гусениц танка (23 февраля и 9 мая) -----
+  // ----- следы гусениц танка (23 февраля и 9 мая) — диагональю на фоне -----
   function tankTracks(){
     const d=document.createElement('div'); d.className='holiday-tracks';
     d.innerHTML='<i class="t1"></i><i class="t2"></i>';
@@ -2208,34 +2172,24 @@ async function unlock(){
 
   if(H.fx==='feb23'){ tankTracks(); }
 
-  // ----- 9 МАЯ: георгиевские ленты, медаль «За отвагу», значок «Гвардия», следы гусениц -----
+  // ----- 9 МАЯ: георгиевская лента (фото) на углах, медаль и значок «Гвардия» (фото), следы гусениц -----
   if(H.fx==='may9'){
     tankTracks();
-    function starPoly(cx,cy,R,r){ const p=[]; for(let i=0;i<10;i++){ const a=-Math.PI/2+i*Math.PI/5; const rr=i%2?r:R; p.push((cx+rr*Math.cos(a)).toFixed(1)+','+(cy+rr*Math.sin(a)).toFixed(1)); } return p.join(' '); }
-    const medalSvg='<svg viewBox="0 0 100 152" aria-hidden="true"><defs><linearGradient id="hvMedS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2f5f7"/><stop offset=".5" stop-color="#c3cad1"/><stop offset="1" stop-color="#8b939b"/></linearGradient><linearGradient id="hvMedR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e45647"/><stop offset="1" stop-color="#a1261c"/></linearGradient></defs>'+
-      '<path d="M22 2 H78 L85 40 L50 63 L15 40 Z" fill="#cdd3d8" stroke="#7d858d" stroke-width="2"/><path d="M27 7 H73 L78 37 L50 55 L22 37 Z" fill="url(#hvMedR)"/><path d="M30 9 H42 V46 L30 37 Z" fill="#6f120c" opacity=".4"/>'+
-      '<circle cx="50" cy="65" r="5" fill="none" stroke="#98a0a8" stroke-width="3"/><circle cx="50" cy="105" r="40" fill="url(#hvMedS)" stroke="#69707a" stroke-width="2"/><circle cx="50" cy="105" r="34" fill="none" stroke="#8b949c" stroke-width="1.5"/>'+
-      '<text x="50" y="97" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="12.5" fill="#ac241c">ЗА</text><text x="50" y="111" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="12.5" fill="#ac241c">ОТВАГУ</text><polygon points="'+starPoly(50,127,8.2,3.4)+'" fill="#ac241c"/></svg>';
-    const rays=[]; for(let i=0;i<16;i++){ const a=i*Math.PI/8, r1=42, r2=i%2?54:61, cx=60, cy=56; rays.push('<line x1="'+(cx+r1*Math.cos(a)).toFixed(1)+'" y1="'+(cy+r1*Math.sin(a)).toFixed(1)+'" x2="'+(cx+r2*Math.cos(a)).toFixed(1)+'" y2="'+(cy+r2*Math.sin(a)).toFixed(1)+'"/>'); }
-    const guardSvg='<svg viewBox="0 0 120 132" aria-hidden="true"><defs><linearGradient id="hvGuardG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe58a"/><stop offset="1" stop-color="#c8901d"/></linearGradient></defs>'+
-      '<g stroke="#d9aa32" stroke-width="2.4" stroke-linecap="round" opacity=".8">'+rays.join('')+'</g>'+
-      '<path d="M20 78 C4 50 24 24 60 16 C96 24 116 50 100 78" fill="none" stroke="url(#hvGuardG)" stroke-width="8" stroke-linecap="round"/>'+
-      '<polygon points="'+starPoly(60,56,33,12.5)+'" fill="#c01f17" stroke="url(#hvGuardG)" stroke-width="2.6"/>'+
-      '<path d="M10 92 L110 92 L103 112 L17 112 Z" fill="#b01d16" stroke="#e5b545" stroke-width="1.6"/>'+
-      '<text x="60" y="107" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="15" letter-spacing="1" fill="#ffe184">ГВАРДИЯ</text></svg>';
-    const m=document.createElement('div'); m.className='hv-item'; m.id='hvMedal'; m.innerHTML=medalSvg; document.body.appendChild(m);
-    const g=document.createElement('div'); g.className='hv-item'; g.id='hvGuard'; g.innerHTML=guardSvg; document.body.appendChild(g);
+    const mk=(id,src)=>{ const d=document.createElement('div'); d.className='hv-item'; d.id=id; const im=document.createElement('img'); im.src=src; im.alt=''; d.appendChild(im); document.body.appendChild(d); return d; };
+    const m=mk('hvMedal','holiday/medal.webp');
+    const g=mk('hvGuard','holiday/guard.webp');
     function placeVictory(){
       const fg=footerGap(); if(!fg || fg.gap<300){ m.style.display='none'; g.style.display='none'; return; }
       m.style.display=''; g.style.display='';
       m.style.left=Math.round(fg.left+fg.gap*0.10)+'px';
-      g.style.left=Math.round(fg.left+fg.gap*0.58)+'px';
+      g.style.left=Math.round(fg.left+fg.gap*0.56)+'px';
     }
     window.addEventListener('resize', placeVictory);
     onShow.push(placeVictory);
+    afterRender.push(()=>{ ribTick(); placeVictory(); });
     setTimeout(placeVictory, 900); setTimeout(placeVictory, 2000);
 
-    // георгиевская лента на углу некоторых блоков
+    // георгиевская лента на углу 1–2 блоков в разделе
     const ribs=new Set();
     const cands=()=>[...document.querySelectorAll('.screen.active .panel, .screen.active .rp, .tile')].filter(e=>e.offsetParent!==null && e.getBoundingClientRect().width>90);
     function addRibbon(el){ if(!el||ribs.has(el)) return; el.classList.add('hcap'); const c=document.createElement('span'); c.className='gcorner'; c.innerHTML='<i></i>'; el.appendChild(c); ribs.add(el); }
@@ -2243,11 +2197,10 @@ async function unlock(){
     function ribTick(){
       const c=cands(); ribClear(c);
       for(const el of [...ribs]){ if(Math.random()<.4){ el.querySelectorAll('.gcorner').forEach(x=>x.remove()); el.classList.remove('hcap'); ribs.delete(el); } }
-      const pool=c.filter(e=>!ribs.has(e)); const k=Math.min(pool.length, 1+Math.floor(Math.random()*3));
+      const pool=c.filter(e=>!ribs.has(e)); const k=Math.min(pool.length, 1+Math.floor(Math.random()*2)); // 1–2 блока
       for(let i=0;i<k;i++) addRibbon(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
     }
     onShow.push(ribTick);
-    afterRender.push(()=>{ ribTick(); placeVictory(); });
     setTimeout(ribTick, 800); setInterval(ribTick, 9000);
   }
 
