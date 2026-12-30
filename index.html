@@ -2118,8 +2118,8 @@ async function unlock(){
     onShow.push(()=>{ placeDrifts(); });
     afterRender.push(()=>{ capsTick(); placeDrifts(); });
 
-    // снежные шапки с сосульками — из присланной картинки (отдельные фрагменты)
-    const CAPS=['holiday/snowcap-1.png','holiday/snowcap-2.png','holiday/snowcap-3.png','holiday/snowcap-4.png','holiday/snowcap-5.png'];
+    // снежные шапки с сосульками — из присланной картинки (только снег + сосульки, без нижних бугорков)
+    const CAPS=['holiday/snowcap-1.png','holiday/snowcap-2.png','holiday/snowcap-4.png','holiday/snowcap-5.png','holiday/snowcap-10.png'];
     const caps=new Set();
     const ok=el=>el.offsetParent!==null && el.getBoundingClientRect().width>90;
     // шапки — только в один «ряд»: либо плитки, либо панели (не одновременно, иначе снег двумя ярусами)
@@ -2133,7 +2133,7 @@ async function unlock(){
       el.classList.add('hcap');
       const inside=getComputedStyle(el).overflow==='hidden';
       const im=document.createElement('img'); im.className='snowcap-img'+(inside?' in':''); im.alt='';
-      im.src=CAPS[Math.floor(Math.random()*CAPS.length)];
+      im.src=CAPS[Math.floor(Math.random()*CAPS.length)]+'?v=2'; // cache-busting after cleaning the sprites
       const h=inside ? rnd(2.3,3.0) : rnd(2.6,3.5);
       im.style.setProperty('--h', h.toFixed(2)+'vh');
       if(!inside) im.style.left=(2+Math.random()*34).toFixed(0)+'%';
